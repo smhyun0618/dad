@@ -1,0 +1,55 @@
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLD STAGE</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" onclick="showTab('dashboard')">
+        <span class="brand-mark">W</span>
+        <span>WORLD STAGE<small>FROM GARAGE TO GLOBAL</small></span>
+      </a>
+      <div class="top-info">
+        <span id="day-label">DAY 1</span>
+        <span id="money-label">₩ 0</span>
+        <button class="save-btn" onclick="saveGame()">저장</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="side-label">MANAGEMENT</div>
+        <button class="nav active" data-tab="dashboard" onclick="showTab('dashboard')">▦ 대시보드</button>
+        <button class="nav" data-tab="band" onclick="showTab('band')">♬ 밴드 관리</button>
+        <button class="nav" data-tab="studio" onclick="showTab('studio')">♫ 음악 제작</button>
+        <button class="nav" data-tab="albums" onclick="showTab('albums')">▤ 음반 관리</button>
+        <button class="nav" data-tab="concert" onclick="showTab('concert')">★ 공연 및 투어</button>
+        <button class="nav" data-tab="market" onclick="showTab('market')">◎ 음악 시장</button>
+        <div class="sidebar-bottom">
+          <div class="side-label">YOUR LABEL</div>
+          <div class="label-card">
+            <div class="label-icon">WS</div>
+            <strong id="label-band">UNSIGNED</strong>
+            <small>Independent Artist</small>
+          </div>
+          <button class="nav" onclick="resetGame()">↻ 새 게임</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div id="game-content"></div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <div id="modal-root"></div>
+  </div>
+</body>
+</html>
